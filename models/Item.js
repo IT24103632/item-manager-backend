@@ -1,0 +1,39 @@
+const mongoose = require("mongoose");
+
+const itemSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    description: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    price: {
+      type: Number,
+      required: true,
+    },
+    category: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    quantity: {
+      type: Number,
+      required: true,
+      default: 0,
+    },
+    // 👇 ADD YOUR NEW FIELD HERE (for the lab test)
+    // Example:
+    // status: {
+    //   type: String,
+    //   default: "available",
+    // },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Item", itemSchema);
